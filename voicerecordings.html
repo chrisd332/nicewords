@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="For Mom" />
+  <title>For Mom</title>
+
+  <!-- Fonts: Fancy Readable Cursive for Headings + Crisp Print for Buttons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-1: #dbeafe;
+      --bg-2: #eff6ff;
+      --bg-3: #bae6fd;
+      --navy: #0f172a;
+      --primary-dark: #1e3a8a;
+      --primary: #2563eb;
+      --sky: #38bdf8;
+      --card-border: rgba(37, 99, 235, 0.22);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(147, 197, 253, 0.55), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.42), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(191, 219, 254, 0.6), transparent 45%),
+        linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Static large background butterflies layer */
+    .butterflies-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-butterfly {
+      position: absolute;
+      opacity: 0.22;
+      filter: drop-shadow(0 12px 24px rgba(30, 58, 138, 0.14));
+    }
+
+    .bg-butterfly.b1 {
+      width: 220px;
+      height: 220px;
+      top: 10%;
+      left: -40px;
+      transform: rotate(-18deg);
+    }
+
+    .bg-butterfly.b2 {
+      width: 260px;
+      height: 260px;
+      top: 34%;
+      right: -55px;
+      transform: rotate(22deg);
+    }
+
+    .bg-butterfly.b3 {
+      width: 190px;
+      height: 190px;
+      bottom: 8%;
+      left: 3%;
+      transform: rotate(12deg);
+    }
+
+    .bg-butterfly.b4 {
+      width: 170px;
+      height: 170px;
+      bottom: 2%;
+      right: 6%;
+      transform: rotate(-16deg);
+    }
+
+    @media (max-width: 680px) {
+      .bg-butterfly.b1 { width: 150px; height: 150px; left: -35px; }
+      .bg-butterfly.b2 { width: 170px; height: 170px; right: -45px; }
+      .bg-butterfly.b3 { width: 130px; height: 130px; left: -20px; }
+      .bg-butterfly.b4 { width: 120px; height: 120px; right: -15px; }
+    }
+
+    /* Full-width responsive app container */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 960px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 28px 20px 150px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Hero Header Card */
+    .hero-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 30px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 45px -16px rgba(30, 58, 138, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .hero-card h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.4rem, 9vw, 4.8rem);
+      font-weight: 400;
+      color: var(--primary-dark);
+      line-height: 1.05;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .hero-card p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      max-width: 480px;
+      margin: 0 auto 22px;
+      position: relative;
+    }
+
+    /* Random Message Button */
+    .surprise-btn {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      border: none;
+      border-radius: 20px;
+      padding: 16px 24px;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, #0284c7 100%);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 14px 28px -8px rgba(30, 58, 138, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .surprise-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 18px 32px -8px rgba(30, 58, 138, 0.52);
+    }
+
+    .surprise-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* Section Heading */
+    .section-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 0 6px;
+      margin-bottom: -10px;
+    }
+
+    .section-label {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      color: var(--primary-dark);
+      line-height: 1;
+    }
+
+    .section-hint {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      opacity: 0.72;
+    }
+
+    /* Spacious Responsive Grid of App Buttons */
+    .message-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .message-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .app-shell {
+        padding: 38px 28px 160px;
+      }
+    }
+
+    /* Uniform color for ALL message cards */
+    .msg-card {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      min-height: 136px;
+      border: 1.5px solid var(--card-border);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 245, 255, 0.92) 100%);
+      backdrop-filter: blur(14px);
+      border-radius: 26px;
+      padding: 22px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow:
+        0 14px 30px -12px rgba(30, 58, 138, 0.18),
+        0 3px 8px rgba(30, 58, 138, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: transform 0.18s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .card-watermark {
+      position: absolute;
+      right: -10px;
+      top: -8px;
+      width: 82px;
+      height: 82px;
+      opacity: 0.1;
+      pointer-events: none;
+      transform: rotate(16deg);
+    }
+
+    .msg-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(37, 99, 235, 0.45);
+      box-shadow: 0 20px 38px -12px rgba(30, 58, 138, 0.26);
+    }
+
+    .msg-card:active {
+      transform: scale(0.98);
+    }
+
+    .msg-card.playing {
+      border-color: var(--primary);
+      background: linear-gradient(145deg, #eff6ff 0%, #dbeafe 100%);
+      box-shadow: 0 16px 34px -8px rgba(37, 99, 235, 0.34);
+    }
+
+    /* Top row: Voice stem waveform + Play pill */
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .voice-stem-wrap {
+      flex: 1;
+      height: 36px;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 1px solid rgba(37, 99, 235, 0.16);
+      border-radius: 12px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .voice-stem-svg {
+      width: 100%;
+      height: 24px;
+      display: block;
+    }
+
+    .play-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 6px 14px -4px rgba(30, 58, 138, 0.35);
+    }
+
+    .msg-card.playing .play-pill {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+    }
+
+    .card-body {
+      position: relative;
+      z-index: 1;
+    }
+
+    .msg-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.36;
+      margin-bottom: 5px;
+    }
+
+    .msg-sub {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Animated Equalizer Bars inside pill when playing */
+    .eq-bars {
+      display: none;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 13px;
+    }
+
+    .msg-card.playing .eq-bars {
+      display: inline-flex;
+    }
+
+    .msg-card.playing .pill-icon {
+      display: none;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      height: 100%;
+      background: currentColor;
+      border-radius: 99px;
+      animation: bounce 0.75s ease-in-out infinite alternate;
+    }
+
+    .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bounce {
+      0% { height: 28%; }
+      100% { height: 100%; }
+    }
+
+    /* Sticky Bottom Now Playing Bar */
+    .player-dock {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 540px;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(18px);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 15px 18px;
+      box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .player-dock.idle {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(24px);
+    }
+
+    .dock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dock-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .dock-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .dock-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dock-btn {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(56, 189, 248, 0.35);
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #60a5fa, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+
+    .error-toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      text-align: center;
+      max-width: 92%;
+    }
+
+    .error-toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Large Static Blue Butterflies Background -->
+  <div class="butterflies-bg" id="butterfliesBg" aria-hidden="true"></div>
+
+  <!-- Toast for missing audio files -->
+  <div class="error-toast" id="errorToast"></div>
+
+  <main class="app-shell">
+    <header class="hero-card">
+      <div class="badge">
+        <span>Voice Notes From Me</span>
+      </div>
+      <h1>For Mom</h1>
+      <p>Tap any button below whenever you want to hear my voice, need a calm breath, or just want a quick smile.</p>
+      <button class="surprise-btn" id="surpriseBtn" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 3 21 3 21 8"></polyline>
+          <line x1="4" y1="20" x2="21" y2="3"></line>
+          <polyline points="21 16 21 21 16 21"></polyline>
+          <line x1="15" y1="15" x2="21" y2="21"></line>
+          <line x1="4" y1="4" x2="9" y2="9"></line>
+        </svg>
+        <span>Play a Random Message</span>
+      </button>
+    </header>
+
+    <div class="section-row">
+      <div class="section-label">Your Messages</div>
+      <div class="section-hint">6 voice notes</div>
+    </div>
+
+    <section class="message-grid" id="messageGrid"></section>
+  </main>
+
+  <!-- Sticky Bottom Audio Player -->
+  <div class="player-dock idle" id="playerDock">
+    <div class="dock-top">
+      <div class="dock-info">
+        <div class="dock-label">Now Playing</div>
+        <div class="dock-title" id="dockTitle">Message</div>
+      </div>
+      <button class="dock-btn" id="dockToggle" type="button" aria-label="Pause or play">
+        <svg id="dockIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+          <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+        </svg>
+      </button>
+    </div>
+    <div class="progress-row">
+      <span id="currentTime">0:00</span>
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span id="totalTime">0:00</span>
+    </div>
+  </div>
+
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+  <script>
+        const MESSAGES = [
+      {
+        title: "I love you mom",
+        subtitle: "Anytime you want to hear it",
+        file: "mp3_files/NewRecording.mp3"
+      },
+      {
+        title: "You're the best mother a child can ask for",
+        subtitle: "A reminder of how loved you are",
+        file: "mp3_files/NewRecording2.mp3"
+      },
+      {
+        title: "I appreciate everything you've done for me",
+        subtitle: "Thank you for always being there",
+        file: "mp3_files/NewRecording3.mp3"
+      },
+      {
+        title: "I am proud of you and all you've accomplished",
+        subtitle: "Celebrating everything you do",
+        file: "mp3_files/NewRecording4.mp3"
+      },
+      {
+        title: "Everything will be ok, take deep breaths, positivity overcomes all",
+        subtitle: "Tap whenever you need calm",
+        file: "mp3_files/NewRecording5.mp3"
+      },
+      {
+        title: "STOP (Batman voice)",
+        subtitle: "Emergency reminder",
+        file: "mp3_files/NewRecording6.mp3"
+      }
+    ];
+
+
+    const audio = document.getElementById('audioPlayer');
+    const messageGrid = document.getElementById('messageGrid');
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const playerDock = document.getElementById('playerDock');
+    const dockTitle = document.getElementById('dockTitle');
+    const dockToggle = document.getElementById('dockToggle');
+    const progressBar = document.getElementById('progressBar');
+    const progressFill = document.getElementById('progressFill');
+    const currentTimeEl = document.getElementById('currentTime');
+    const totalTimeEl = document.getElementById('totalTime');
+    const errorToast = document.getElementById('errorToast');
+
+    let currentIndex = -1;
+    let toastTimer = null;
+
+    const BUTTERFLY_SVG = (color) => `
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Upper wings -->
+        <path d="M58 58C48 24 14 10 8 30C2 48 20 62 42 63L58 58Z" fill="${color}" fill-opacity="0.9"/>
+        <path d="M62 58C72 24 106 10 112 30C118 48 100 62 78 63L62 58Z" fill="${color}" fill-opacity="0.9"/>
+        <!-- Lower wings -->
+        <path d="M58 62C42 62 18 76 24 94C30 110 50 96 58 72V62Z" fill="${color}" fill-opacity="0.72"/>
+        <path d="M62 62C78 62 102 76 96 94C90 110 70 96 62 72V62Z" fill="${color}" fill-opacity="0.72"/>
+        <!-- Subtle wing highlights -->
+        <ellipse cx="30" cy="36" rx="11" ry="6" transform="rotate(-24 30 36)" fill="#e0f2fe" fill-opacity="0.45"/>
+        <ellipse cx="90" cy="36" rx="11" ry="6" transform="rotate(24 90 36)" fill="#e0f2fe" fill-opacity="0.45"/>
+        <!-- Body & antennae -->
+        <ellipse cx="60" cy="60" rx="3.8" ry="20" fill="#1e3a8a"/>
+        <path d="M58 41C55 32 49 27 44 26" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round"/>
+        <path d="M62 41C65 32 71 27 76 26" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    `;
+
+    // Voice stem / audio waveform SVG across the top row of each card
+    const VOICE_STEM_SVG = `
+      <svg class="voice-stem-svg" viewBox="0 0 180 28" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="#2563eb" opacity="0.78">
+          <rect x="2" y="11" width="3.5" height="6" rx="1.8"/>
+          <rect x="10" y="7" width="3.5" height="14" rx="1.8"/>
+          <rect x="18" y="4" width="3.5" height="20" rx="1.8"/>
+          <rect x="26" y="9" width="3.5" height="10" rx="1.8"/>
+          <rect x="34" y="6" width="3.5" height="16" rx="1.8"/>
+          <rect x="42" y="2" width="3.5" height="24" rx="1.8"/>
+          <rect x="50" y="8" width="3.5" height="12" rx="1.8"/>
+          <rect x="58" y="10" width="3.5" height="8" rx="1.8"/>
+          <rect x="66" y="5" width="3.5" height="18" rx="1.8"/>
+          <rect x="74" y="3" width="3.5" height="22" rx="1.8"/>
+          <rect x="82" y="8" width="3.5" height="12" rx="1.8"/>
+          <rect x="90" y="11" width="3.5" height="6" rx="1.8"/>
+          <rect x="98" y="6" width="3.5" height="16" rx="1.8"/>
+          <rect x="106" y="2" width="3.5" height="24" rx="1.8"/>
+          <rect x="114" y="7" width="3.5" height="14" rx="1.8"/>
+          <rect x="122" y="10" width="3.5" height="8" rx="1.8"/>
+          <rect x="130" y="5" width="3.5" height="18" rx="1.8"/>
+          <rect x="138" y="8" width="3.5" height="12" rx="1.8"/>
+          <rect x="146" y="4" width="3.5" height="20" rx="1.8"/>
+          <rect x="154" y="9" width="3.5" height="10" rx="1.8"/>
+          <rect x="162" y="6" width="3.5" height="16" rx="1.8"/>
+          <rect x="170" y="11" width="3.5" height="6" rx="1.8"/>
+        </g>
+      </svg>
+    `;
+
+    function showToast(msg) {
+      errorToast.textContent = msg;
+      errorToast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => errorToast.classList.remove('show'), 3200);
+    }
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function renderButtons() {
+      messageGrid.innerHTML = MESSAGES.map((item, idx) => `
+        <button class="msg-card" data-index="${idx}" type="button">
+          <div class="card-watermark" aria-hidden="true">
+            ${BUTTERFLY_SVG('#2563eb')}
+          </div>
+          <div class="card-top">
+            <div class="voice-stem-wrap" aria-hidden="true">
+              ${VOICE_STEM_SVG}
+            </div>
+            <div class="play-pill">
+              <span class="pill-icon">▶</span>
+              <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="pill-label">Play</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="msg-text">${item.title}</div>
+            <div class="msg-sub">${item.subtitle}</div>
+          </div>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.msg-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playMessage(Number(btn.dataset.index));
+        });
+      });
+    }
+
+    function updateUI() {
+      document.querySelectorAll('.msg-card').forEach((card, idx) => {
+        const isCurrent = idx === currentIndex;
+        const isPlaying = isCurrent && !audio.paused;
+        card.classList.toggle('playing', isPlaying);
+        card.querySelector('.pill-label').textContent = isPlaying ? 'Playing' : 'Play';
+      });
+
+      if (currentIndex >= 0) {
+        playerDock.classList.remove('idle');
+        dockTitle.textContent = MESSAGES[currentIndex].title;
+        const dockIcon = document.getElementById('dockIcon');
+        dockIcon.outerHTML = audio.paused
+          ? `<svg id="dockIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`
+          : `<svg id="dockIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>`;
+      }
+    }
+
+    function playMessage(index) {
+      if (index === currentIndex && !audio.paused) {
+        audio.pause();
+        updateUI();
+        return;
+      }
+
+      if (index === currentIndex && audio.paused && audio.src) {
+        audio.play().catch(() => showToast(`Add your recording at: ${MESSAGES[index].file}`));
+        updateUI();
+        return;
+      }
+
+      currentIndex = index;
+      const msg = MESSAGES[index];
+      audio.src = msg.file;
+      audio.currentTime = 0;
+      progressFill.style.width = '0%';
+      currentTimeEl.textContent = '0:00';
+      totalTimeEl.textContent = '0:00';
+
+      audio.play().catch(() => {
+        showToast(`Add your recording at: ${msg.file}`);
+      });
+
+      updateUI();
+    }
+
+    surpriseBtn.addEventListener('click', () => {
+      let nextIdx = Math.floor(Math.random() * MESSAGES.length);
+      if (MESSAGES.length > 1 && nextIdx === currentIndex) {
+        nextIdx = (nextIdx + 1) % MESSAGES.length;
+      }
+      playMessage(nextIdx);
+    });
+
+    dockToggle.addEventListener('click', () => {
+      if (currentIndex < 0) return;
+      if (audio.paused) {
+        audio.play().catch(() => showToast(`Add your recording at: ${MESSAGES[currentIndex].file}`));
+      } else {
+        audio.pause();
+      }
+      updateUI();
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      totalTimeEl.textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+      progressFill.style.width = `${pct}%`;
+      currentTimeEl.textContent = formatTime(audio.currentTime);
+    });
+
+    audio.addEventListener('play', updateUI);
+    audio.addEventListener('pause', updateUI);
+    audio.addEventListener('ended', () => {
+      progressFill.style.width = '100%';
+      updateUI();
+    });
+
+    progressBar.addEventListener('click', (e) => {
+      if (!audio.duration) return;
+      const rect = progressBar.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = pct * audio.duration;
+    });
+
+    // Place 4 large static butterflies in the background
+    function placeStaticButterflies() {
+      const container = document.getElementById('butterfliesBg');
+      const items = [
+        { cls: 'b1', color: '#2563eb' },
+        { cls: 'b2', color: '#0ea5e9' },
+        { cls: 'b3', color: '#3b82f6' },
+        { cls: 'b4', color: '#1d4ed8' }
+      ];
+
+      container.innerHTML = items.map(b => `
+        <div class="bg-butterfly ${b.cls}">
+          ${BUTTERFLY_SVG(b.color)}
+        </div>
+      `).join('');
+    }
+
+    placeStaticButterflies();
+    renderButtons();
+  </script>
+</body>
+</html>
