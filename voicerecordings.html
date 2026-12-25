@@ -48,7 +48,7 @@
       position: relative;
     }
 
-    /* Ambient flying butterflies layer */
+    /* Background butterflies layer (still + flying) */
     .butterflies-bg {
       position: fixed;
       inset: 0;
@@ -57,6 +57,53 @@
       z-index: 0;
     }
 
+    /* Large still butterflies */
+    .bg-butterfly {
+      position: absolute;
+      opacity: 0.22;
+      filter: drop-shadow(0 12px 24px rgba(30, 58, 138, 0.14));
+    }
+
+    .bg-butterfly.b1 {
+      width: 220px;
+      height: 220px;
+      top: 10%;
+      left: -40px;
+      transform: rotate(-18deg);
+    }
+
+    .bg-butterfly.b2 {
+      width: 260px;
+      height: 260px;
+      top: 34%;
+      right: -55px;
+      transform: rotate(22deg);
+    }
+
+    .bg-butterfly.b3 {
+      width: 190px;
+      height: 190px;
+      bottom: 8%;
+      left: 3%;
+      transform: rotate(12deg);
+    }
+
+    .bg-butterfly.b4 {
+      width: 170px;
+      height: 170px;
+      bottom: 2%;
+      right: 6%;
+      transform: rotate(-16deg);
+    }
+
+    @media (max-width: 680px) {
+      .bg-butterfly.b1 { width: 150px; height: 150px; left: -35px; }
+      .bg-butterfly.b2 { width: 170px; height: 170px; right: -45px; }
+      .bg-butterfly.b3 { width: 130px; height: 130px; left: -20px; }
+      .bg-butterfly.b4 { width: 120px; height: 120px; right: -15px; }
+    }
+
+    /* Smaller flying butterflies */
     .butterfly {
       position: absolute;
       opacity: 0.34;
@@ -483,7 +530,7 @@
 </head>
 <body>
 
-  <!-- Flying Butterflies Background -->
+  <!-- Still + Flying Butterflies Background -->
   <div class="butterflies-bg" id="butterfliesBg" aria-hidden="true"></div>
 
   <!-- Toast for missing audio files -->
@@ -767,9 +814,26 @@
       audio.currentTime = pct * audio.duration;
     });
 
-    // Spawn flying blue butterflies in the background
-    function spawnButterflies() {
+    // Place 4 large still butterflies AND spawn 12 flying butterflies
+    function initButterflies() {
       const container = document.getElementById('butterfliesBg');
+
+      // 1. Large still butterflies
+      const staticItems = [
+        { cls: 'b1', color: '#2563eb' },
+        { cls: 'b2', color: '#0ea5e9' },
+        { cls: 'b3', color: '#3b82f6' },
+        { cls: 'b4', color: '#1d4ed8' }
+      ];
+
+      staticItems.forEach(b => {
+        const el = document.createElement('div');
+        el.className = `bg-butterfly ${b.cls}`;
+        el.innerHTML = BUTTERFLY_SVG(b.color);
+        container.appendChild(el);
+      });
+
+      // 2. Smaller flying butterflies
       const colors = ['#2563eb', '#3b82f6', '#0ea5e9', '#60a5fa', '#1e40af'];
       const count = 12;
 
@@ -792,7 +856,7 @@
       }
     }
 
-    spawnButterflies();
+    initButterflies();
     renderButtons();
   </script>
 </body>
